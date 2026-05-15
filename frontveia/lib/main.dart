@@ -5,6 +5,17 @@ import 'package:http/http.dart' as http;
 void main() async {
   const String baseUrl = "http://10.68.21.78:5000";
 
+// Mostrar salas
+  final response = await http.get(Uri.parse(baseUrl));
+  List salas = jsonDecode(response.body);
+  if (response.statusCode == 200){
+    for (int i = 0; i<salas.length; i++){
+      print("Nome da sala: ${salas[i]["sala"]}, Status:, ${salas[i]["status"]}, Vagas: ${salas[i]["vagas"]}");
+    }
+  } else {
+    print("Response ta um lixo pai! Deu 200 não vei");
+  }
+
 //login
   print("Login:");
   stdout.write("Digite o seu nome: ");
