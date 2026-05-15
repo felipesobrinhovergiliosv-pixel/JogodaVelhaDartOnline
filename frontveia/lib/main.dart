@@ -10,7 +10,7 @@ void main() async {
   List salas = jsonDecode(response.body);
   if (response.statusCode == 200){
     for (int i = 0; i<salas.length; i++){
-      print("Nome da sala: ${salas[i]["sala"]}, Status:, ${salas[i]["status"]}, Vagas: ${salas[i]["vagas"]}");
+      print("Id sala: ${i}, Nome da sala: ${salas[i]["sala"]}, Status:, ${salas[i]["status"]}, Vagas: ${salas[i]["vagas"]}");
     }
   } else {
     print("Response ta um lixo pai! Deu 200 não vei");
@@ -20,8 +20,17 @@ void main() async {
   print("Login:");
   stdout.write("Digite o seu nome: ");
   String? nome = stdin.readLineSync();
-  stdout.write("Digite o nome da sala: ");
-  String? sala = stdin.readLineSync();
+  stdout.write("Digite o Id da sala: ");
+  String? select = stdin.readLineSync();
+  int? salaId = int.tryParse(select ?? ""); 
+
+if (salaId == null || salaId < 0 || salaId >= salas.length) {
+    print("Erro: Você precisa digitar um número de sala válido.");
+    return;
+  }
+
+
+  String sala = salas[salaId]["sala"];
 
 //entrar na sala
   final entrar = await http.post(
@@ -75,6 +84,12 @@ void main() async {
 
       if (res['winner'] != null) {
         print("FIM DE JOGO! Vencedor: ${res['winner']}");
+          final reset = await http.post(
+            Uri.parse("$baseUrl/reset/$sala"),
+            headers: {"Content-Type": "application/json"},
+            body: jsonEncode({"token": "$token"}),
+          );
+          
         break;
       }
 
@@ -97,34 +112,7 @@ void main() async {
       }
     } catch (e) {
       print("Erro no jogo: $e");
+      return;
     }
   }
 }
-  // Endpoint / - GET
-  //final response = await http.get(Uri.parse(baseUrl));
-
-  // Endpoint /state/<sala> - GET
-  //final response = await http.get(Uri.parse("$baseUrl/state/$sala"));
-
-  // Endpoint /join/<sala> - POST
-  // final response = await http.post(Uri.parse("$baseUrl/join/$sala"),
-  //  headers: {"Content-Type": "application/json"},
-  //  body: jsonEncode({"name": "Luiz"}),
-  // );
-
-  // Endpoint /move/<sala> - POST
-  //final response = await http.post(
-  //        Uri.parse("$baseUrl/move/$sala"),
-  //        headers: {"Content-Type": "application/json"},
-  //        body: jsonEncode({"token": token, "index": pos}),
-  //      );
-
-  // Endpoint /reset/<sala> - POST
-  //final response = await http.post(
-  //        Uri.parse("$baseUrl/reset/$sala"),
-  //        headers: {"Content-Type": "application/json"},
-  //        body: jsonEncode({"token": token}),
-  //      );
-
-  //print(jsonDecode(response.body));
-  //print(response.statusCode);
