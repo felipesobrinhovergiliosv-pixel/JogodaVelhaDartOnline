@@ -93,6 +93,12 @@ if (salaId == null || salaId < 0 || salaId >= salas.length) {
         break;
       }
 
+      // VERIFICA EMPATE
+      if (!board.contains('')) {
+        print("FIM DE JOGO! EMPATE!");
+        break;
+      }
+
 // Comparação correta: o nome que você digitou no login é igual ao nome do dono do símbolo "X"?
       if (nomeDaVez == nome) {
         stdout.write("SUA VEZ ($turnSimbolo)! Escolha (0-8): ");
