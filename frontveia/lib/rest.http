@@ -1,0 +1,57 @@
+
+###
+GET http://localhost:5000/ HTTP/1.1
+
+
+###
+GET http://10.68.21.78:5000/state/Terra HTTP/1.1
+
+
+###
+POST http://localhost:5000/join/Terra HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Jogador 1"
+}
+
+// "token": ""
+
+
+###
+POST http://localhost:5000/join/Terra HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Jogador 2"
+}
+
+// "15c2c6ea-fdaa-4f0d-a4e5-257453b71898"
+
+// Jogada do player 1
+###
+POST http://localhost:5000/move/Terra HTTP/1.1
+content-type: application/json
+
+{
+    "token": "",
+    "index": 6
+}
+
+// Jogada do player 2
+###
+POST http://localhost:5000/move/Terra HTTP/1.1
+content-type: application/json
+
+{
+    "token": "",
+    "index": 5
+}
+
+###
+POST http://localhost:5000/reset/Terra HTTP/1.1
+content-type: application/json
+
+{
+    "token": ""
+}
